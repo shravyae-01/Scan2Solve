@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scan2Solve | Smart Campus</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <h2>💚 Scan2Solve</h2>
+    <p>SMART CAMPUS CARE</p>
+    <button onclick="showPage('home')">🏠 Dashboard</button>
+    <button onclick="showPage('report')">📸 Report Issue</button>
+    <button onclick="showPage('track')">📍 Track Complaint</button>
+    <button onclick="showPage('staff')">🧰 Staff Dashboard</button>
+    <button onclick="showPage('manager')">👨‍💼 Manager Dashboard</button>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <h1>Scan2Solve ✨</h1>
+        <p>Report it. Track it. Solve it.</p>
+      </div>
+      <select id="language">
+        <option value="en-IN">English</option>
+        <option value="te-IN">తెలుగు</option>
+        <option value="hi-IN">हिन्दी</option>
+      </select>
+    </header>
+
+    <section id="home" class="page active">
+      <div class="hero">
+        <div>
+          <span>SMART CAMPUS • SMART SOLUTIONS</span>
+          <h1>Small Issues.<br>Big Improvements.</h1>
+          <p>See a problem? Capture it and report it instantly.</p>
+          <button onclick="showPage('report')">+ Report an Issue</button>
+        </div>
+        <div class="hero-icon">🏫</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><h2 id="total">0</h2><p>Total Reports</p></div>
+        <div class="stat"><h2 id="pending">0</h2><p>Pending</p></div>
+        <div class="stat"><h2 id="progress">0</h2><p>In Progress</p></div>
+        <div class="stat"><h2 id="cleared">0</h2><p>Cleared</p></div>
+      </div>
+      <div class="card">
+        <h2>🌟 Recent Complaints</h2>
+        <div id="recent">No complaints yet.</div>
+      </div>
+    </section>
+
+    <section id="report" class="page">
+      <div class="card">
+        <h2>📸 Report a Campus Issue</h2>
+        <form id="reportForm">
+          <label>Issue Title</label>
+          <input id="title" required placeholder="Example: Fan not working">
+
+          <label>Category</label>
+          <select id="category" required>
+            <option value="">Select category</option>
+            <option>Electrical</option>
+            <option>Plumbing</option>
+            <option>Cleanliness</option>
+            <option>Furniture</option>
+            <option>Internet</option>
+            <option>Safety</option>
+            <option>Other</option>
+          </select>
+
+          <label>Description</label>
+          <textarea id="description" required placeholder="Explain the issue..."></textarea>
+
+          <label>Building / Block</label>
+          <select id="block" required>
+            <option value="">Select location</option>
+            <option>Block 1</option>
+            <option>Block 2</option>
+            <option>Block 3</option>
+            <option>Block 4</option>
+            <option>Block 5</option>
+            <option>Library</option>
+            <option>Canteen</option>
+            <option>Hostel</option>
+          </select>
+
+          <label>Floor</label>
+          <select id="floor">
+            <option>Ground Floor</option>
+            <option>1st Floor</option>
+            <option>2nd Floor</option>
+            <option>3rd Floor</option>
+            <option>4th Floor</option>
+          </select>
+
+          <label>Room / Exact Area</label>
+          <input id="room" required placeholder="Example: DS-A / Washroom">
+
+          <button type="button" onclick="getLocation()">📍 Get My GPS Location</button>
+          <p id="locationText">GPS location not added.</p>
+
+          <label>Upload Issue Photo</label>
+          <input type="file" id="photo" accept="image/*" capture="environment">
+          <img id="preview" class="preview" alt="Issue preview">
+
+          <button type="button" onclick="startVoice()">🎙️ Speak Your Issue</button>
+          <button type="submit">Submit Complaint 🚀</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="track" class="page">
+      <div class="card">
+        <h2>📍 Track Your Complaint</h2>
+        <input id="searchId" placeholder="Enter Complaint ID">
+        <button onclick="trackComplaint()">Track Now</button>
+        <div id="tracking"></div>
+      </div>
+      <div class="card">
+        <h2>All Complaints</h2>
+        <div id="allComplaints"></div>
+      </div>
+    </section>
+
+    <section id="staff" class="page">
+      <div class="card">
+        <h2>🧰 Staff Dashboard</h2>
+        <p>View assigned issues, upload repair proof and update status.</p>
+        <div id="staffList"></div>
+      </div>
+    </section>
+
+    <section id="manager" class="page">
+      <div class="card">
+        <h2>👨‍💼 Manager Dashboard</h2>
+        <p>Assign staff, review after-photos and verify completed work.</p>
+        <div id="managerList"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="success" class="success hidden">
+    <div class="success-box">
+      <h1>🎉 Report Submitted!</h1>
+      <p>Your Complaint ID:</p>
+      <h2 id="newId"></h2>
+      <button onclick="copyId()">Copy ID</button>
+      <button onclick="closeSuccess()">Done</button>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
